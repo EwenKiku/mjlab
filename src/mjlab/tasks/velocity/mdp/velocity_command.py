@@ -196,17 +196,19 @@ class UniformVelocityCommand(CommandTerm):
       enabled = server.gui.add_checkbox("Enable", initial_value=False)
 
       for label, max_val in axes:
+        # A zero command range (disabled axis) is outside the slider's [0.1, 10].
+        max_limit = min(max(float(max_val), 0.1), 10.0)
         max_input = server.gui.add_slider(
           f"Max {label}",
-          initial_value=max_val,
+          initial_value=max_limit,
           step=0.1,
           min=0.1,
           max=10.0,
         )
         slider = server.gui.add_slider(
           label,
-          min=-max_val,
-          max=max_val,
+          min=-max_limit,
+          max=max_limit,
           step=0.05,
           initial_value=0.0,
         )
